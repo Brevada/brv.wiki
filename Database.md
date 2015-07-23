@@ -155,7 +155,7 @@ Subscribed user information.
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### companies_*_
+### companies*
 Each `company` has a feedback page and general contact information. Payment is done per company.
 
 	CREATE TABLE `companies` (
@@ -167,7 +167,7 @@ Each `company` has a feedback page and general contact information. Payment is d
 	  `phone`
 	) ENGINE=InnoDB;
 
-### business_keywords_*_
+### business_keywords*
 List of possible keywords that can be associated with a company, e.g. "Fine Dining", "Indian Cuisine".
 
 	CREATE TABLE `business_keywords` (
@@ -175,7 +175,7 @@ List of possible keywords that can be associated with a company, e.g. "Fine Dini
 		`Title`
 	) ENGINE=InnoDB;
 
-### business_keywords_link_*_
+### business_keywords_link*
 Links a business keyword with a `company`.
 
 	CREATE TABLE `business_keywords_link` (
@@ -184,7 +184,7 @@ Links a business keyword with a `company`.
 		`CompanyID`
 	) ENGINE=InnoDB;
 
-### accounts_*_
+### accounts*
 Individual accounts. Each account is connected to one `company` and can have different permissions e.g. manager, owner, CEO, COO, etc...
 
 	CREATE TABLE `accounts` (
