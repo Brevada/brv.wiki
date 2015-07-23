@@ -1,4 +1,4 @@
-PHP MySQLi is used to connect to a MySQL database.
+PHP MySQLi is used to connect to a MySQL database. The connection occurs in [framework/classes/Database.php](https://github.com/RobbieGoldfarb/brv/blob/master/framework/classes/Database.php).
 
 # Table Specifications
 * ENGINE = InnoDB
