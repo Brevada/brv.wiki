@@ -7,6 +7,7 @@ PHP MySQLi is used to connect to a MySQL database. The connection occurs in [fra
 * Column names are camel-cased (starting with an uppercase), with the exception of `id`.
 
 # Tables
+_*_ denotes the table is under development and not production ready.
 
 ### tablets
 Connects physical tablets with a user.
@@ -154,7 +155,7 @@ Subscribed user information.
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### companies
+### companies_*_
 Each `company` has a feedback page and general contact information. Payment is done per company.
 
 	CREATE TABLE `companies` (
@@ -166,7 +167,7 @@ Each `company` has a feedback page and general contact information. Payment is d
 	  `phone`
 	) ENGINE=InnoDB;
 
-### business_keywords
+### business_keywords_*_
 List of possible keywords that can be associated with a company, e.g. "Fine Dining", "Indian Cuisine".
 
 	CREATE TABLE `business_keywords` (
@@ -174,7 +175,7 @@ List of possible keywords that can be associated with a company, e.g. "Fine Dini
 		`Title`
 	) ENGINE=InnoDB;
 
-### business_keywords_link
+### business_keywords_link_*_
 Links a business keyword with a `company`.
 
 	CREATE TABLE `business_keywords_link` (
@@ -183,7 +184,7 @@ Links a business keyword with a `company`.
 		`CompanyID`
 	) ENGINE=InnoDB;
 
-### accounts
+### accounts_*_
 Individual accounts. Each account is connected to one `company` and can have different permissions e.g. manager, owner, CEO, COO, etc...
 
 	CREATE TABLE `accounts` (
