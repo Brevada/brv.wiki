@@ -1,10 +1,197 @@
 PHP MySQLi is used to connect to a MySQL database.
 
-## Table Specifications
+# Table Specifications
 * ENGINE = InnoDB
 * All tables require an `id INT(11) NOT NULL AUTO_INCREMENT`
 * Table names are lowercase; whitespace is denoted by an underscore.
 * Column names are camel-cased (starting with an uppercase), with the exception of `id`.
 
-## Tables
+# Tables
 
+### tablets
+Connects physical tablets with a user.
+
+	CREATE TABLE IF NOT EXISTS `tablets` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `SerialCode` VARCHAR(80) NOT NULL,
+	  `UserID` INT(11) NOT NULL,
+	  PRIMARY KEY (`id`),
+	  FOREIGN KEY (`UserID`) REFERENCES users(`id`)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### dashboard_settings
+_Not in use._ Table associated with `dashboard`. Can be used to store personalization settings.
+
+	CREATE TABLE IF NOT EXISTS `dashboard_settings` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  PRIMARY KEY (`id`)
+	) ENGINE=InnoDB;
+
+### dashboard
+Latest calculated data.
+
+	CREATE TABLE IF NOT EXISTS `dashboard` (
+	   `id` INT(11) NOT NULL AUTO_INCREMENT,
+	   `OwnerID` INT(11) NULL,
+	   `SettingsID` INT(11) NULL,
+	   `Data_Overall4W` FLOAT(5,2) NULL DEFAULT 0,
+	   `Data_OverallAll` FLOAT(5,2) NULL DEFAULT 0,
+	   `Data_RelativeBenchmark` FLOAT(5,2) NULL DEFAULT 0,
+	   PRIMARY KEY (`id`),
+	   FOREIGN KEY (`SettingsID`) REFERENCES dashboard_settings(`id`)
+		 ON DELETE CASCADE
+		 ON UPDATE CASCADE,
+	   FOREIGN KEY (`OwnerID`) REFERENCES users(`id`)
+		 ON DELETE CASCADE
+		 ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### aspect_type
+Types of possible aspects from which users can choose.
+
+	CREATE TABLE IF NOT EXISTS `aspect_type` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `Title` VARCHAR(50) NULL DEFAULT '',
+	  `Description` VARCHAR(200) NULL,
+	  PRIMARY KEY (`id`)
+	) ENGINE=InnoDB;
+
+### aspects
+Individual aspect information, including latest calculated data.
+
+	CREATE TABLE IF NOT EXISTS `aspects` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `OwnerID` INT(11) NULL,
+	  `AspectTypeID` INT(11) NULL,
+	  `Description` VARCHAR(200) NULL DEFAULT '',
+	  `Active` BIT NULL DEFAULT 1,
+	  `Data_LastUpdate` INT(11) NULL DEFAULT 0,
+	  `Data_RatingPercent` FLOAT(5,2) NULL DEFAULT 0,
+	  `Data_RatingPercentOther` FLOAT(5,2) NULL DEFAULT 0,
+	  `Data_AttentionScore` FLOAT(5,2) NULL DEFAULT 0,
+	  `Data_Percent4W` FLOAT(5,2) NULL DEFAULT 0,
+	  `Data_Percent6M` FLOAT(5,2) NULL DEFAULT 0,
+	  `Data_Percent1Y` FLOAT(5,2) NULL DEFAULT 0,
+	  PRIMARY KEY (`id`),
+	  FOREIGN KEY (`OwnerID`) REFERENCES users(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`AspectTypeID`) REFERENCES aspect_type(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### user_agents
+Used by a few tables. Stores UserAgent data (can be a long string).
+
+	CREATE TABLE IF NOT EXISTS `user_agents` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `UserAgent` TEXT NULL,
+	  PRIMARY KEY (`id`)
+	) ENGINE=InnoDB;
+
+### feedback_text
+_Not in use._ Stores comments made by user submitting feedback.
+
+	CREATE TABLE IF NOT EXISTS `feedback_text` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `FeedbackText` TEXT NULL,
+	  PRIMARY KEY (`id`)
+	) ENGINE=InnoDB;
+
+### feedback
+Individual ratings made by users. Associated with an `aspect`.
+
+	CREATE TABLE `feedback` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `AspectID` INT(11) NULL,
+	  `Date` DATETIME NULL,
+	  `FeedbackTextID` INT(11) NULL,
+	  `Rating` FLOAT(5,2) NULL DEFAULT -1,
+	  `IPAddress` VARCHAR(45) NULL,
+	  `UserAgentID` INT(11) NULL,
+	  `Country` VARCHAR(60) NULL,
+	  `Province` VARCHAR(60) NULL,
+	  `City` VARCHAR(60) NULL,
+	  `Longitude` DECIMAL(18,12),
+	  `Latitude` DECIMAL(18,12),
+	  PRIMARY KEY (`id`),
+	  FOREIGN KEY (`AspectID`) REFERENCES aspects(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`FeedbackTextID`) REFERENCES feedback_text(`id`)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`UserAgentID`) REFERENCES user_agents(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### subscriptions
+Subscribed user information.
+
+	CREATE TABLE `subscriptions` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `UserID` INT(11) NULL,
+	  `Date` DATETIME NULL,
+	  `EmailAddress` VARCHAR(100) NOT NULL,
+	  `IPAddress` VARCHAR(45) NULL,
+	  `UserAgentID` INT(11) NULL,
+	  `Country` VARCHAR(60) NULL,
+	  `Province` VARCHAR(60) NULL,
+	  `City` VARCHAR(60) NULL,
+	  `Longitude` DECIMAL(18,12),
+	  `Latitude` DECIMAL(18,12),
+	  `UniqueCode` VARCHAR(20) NULL,
+	  PRIMARY KEY (`id`),
+	  FOREIGN KEY (`UserID`) REFERENCES users(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`UserAgentID`) REFERENCES user_agents(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### companies
+Each `company` has a feedback page and general contact information. Payment is done per company.
+
+	CREATE TABLE `companies` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `Plan`,
+	  `Active`,
+	  `url` etc...
+	  `website`
+	  `phone`
+	) ENGINE=InnoDB;
+
+### business_keywords
+List of possible keywords that can be associated with a company, e.g. "Fine Dining", "Indian Cuisine".
+
+	CREATE TABLE `business_keywords` (
+		`id`,
+		`Title`
+	) ENGINE=InnoDB;
+
+### business_keywords_link
+Links a business keyword with a `company`.
+
+	CREATE TABLE `business_keywords_link` (
+		`id`,
+		`BusinessKeywordID`,
+		`CompanyID`
+	) ENGINE=InnoDB;
+
+### accounts
+Individual accounts. Each account is connected to one `company` and can have different permissions e.g. manager, owner, CEO, COO, etc...
+
+	CREATE TABLE `accounts` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `FirstName`,
+	  `LastName`,
+	  `EmailAddress`,
+	  `Password`,
+	  `CompanyID`,
+	  `Permissions` ENUM
+	) ENGINE=InnoDB;
