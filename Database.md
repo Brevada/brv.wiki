@@ -183,7 +183,7 @@ List of possible keywords that can be associated with a company, e.g. "Fine Dini
 	CREATE TABLE `business_keywords` (
 	  `id`,
 	  `Title`,
-          `CategoryID`
+	  `CategoryID`
 	) ENGINE=InnoDB;
 
 ### business_keywords_link*
