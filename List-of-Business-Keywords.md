@@ -1,3 +1,4 @@
+### Restaurant
 * Fast Food
 * Vegetarian
 * Vegan
