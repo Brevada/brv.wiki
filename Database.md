@@ -160,6 +160,7 @@ Each `company` has a feedback page and general contact information. Payment is d
 
 	CREATE TABLE `companies` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+          `CategoryID`,
 	  `Plan`,
 	  `Active`,
 	  `url` etc...
@@ -167,21 +168,31 @@ Each `company` has a feedback page and general contact information. Payment is d
 	  `phone`
 	) ENGINE=InnoDB;
 
+### business_categories
+Types of business, e.g. Restaurant, Hotel, Doctor's Office. A business can only have one category but multiple keywords which describe the business.
+
+	CREATE TABLE `business_categories` (
+	  `id`,
+	  `Title`
+	) ENGINE=InnoDB;
+
+
 ### business_keywords*
 List of possible keywords that can be associated with a company, e.g. "Fine Dining", "Indian Cuisine".
 
 	CREATE TABLE `business_keywords` (
-		`id`,
-		`Title`
+	  `id`,
+	  `Title`,
+          `CategoryID`
 	) ENGINE=InnoDB;
 
 ### business_keywords_link*
 Links a business keyword with a `company`.
 
 	CREATE TABLE `business_keywords_link` (
-		`id`,
-		`BusinessKeywordID`,
-		`CompanyID`
+	  `id`,
+	  `BusinessKeywordID`,
+	  `CompanyID`
 	) ENGINE=InnoDB;
 
 ### accounts*
