@@ -168,7 +168,7 @@ Each `company` has a feedback page and general contact information. Payment is d
 	  `phone`
 	) ENGINE=InnoDB;
 
-### business_categories
+### business_categories*
 Types of business, e.g. Restaurant, Hotel, Doctor's Office. A business can only have one category but multiple keywords which describe the business.
 
 	CREATE TABLE `business_categories` (
