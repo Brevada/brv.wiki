@@ -7,7 +7,7 @@ PHP MySQLi is used to connect to a MySQL database. The connection occurs in [fra
 * Column names are camel-cased (starting with an uppercase), with the exception of `id`.
 
 # Tables
-_*_ denotes the table is under development and not production ready.
+_*_ denotes the table is under development and not production ready. It may still need to be implemented in the production server.
 
 ### tablets
 Connects physical tablets with a user.
@@ -130,7 +130,7 @@ Individual ratings made by users. Associated with an `aspect`.
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### subscriptions
+### subscriptions*
 Subscribed user information.
 
 	CREATE TABLE `subscriptions` (
@@ -181,7 +181,7 @@ Payment is done per company.
 	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
-### stores
+### stores*
 An individual location, connected to a feedback page.
 
 	CREATE TABLE `stores` (
