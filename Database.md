@@ -140,11 +140,7 @@ Subscribed user information.
 	  `EmailAddress` VARCHAR(100) NOT NULL,
 	  `IPAddress` VARCHAR(45) NULL,
 	  `UserAgentID` INT(11) NULL,
-	  `Country` VARCHAR(60) NULL,
-	  `Province` VARCHAR(60) NULL,
-	  `City` VARCHAR(60) NULL,
-	  `Longitude` DECIMAL(18,12),
-	  `Latitude` DECIMAL(18,12),
+	  `LocationID` INT(11) NULL,
 	  `UniqueCode` VARCHAR(20) NULL,
 	  PRIMARY KEY (`id`),
 	  FOREIGN KEY (`UserID`) REFERENCES users(`id`)
@@ -152,47 +148,79 @@ Subscribed user information.
 		ON UPDATE CASCADE,
 	  FOREIGN KEY (`UserAgentID`) REFERENCES user_agents(`id`)
 		ON DELETE SET NULL
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`LocationID`) REFERENCES locations(`id`)
+		ON DELETE SET NULL
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
+### locations*
+
+	CREATE TABLE `locations` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `Country` VARCHAR(60) NULL,
+	  `Province` VARCHAR(60) NULL,
+	  `City` VARCHAR(60) NULL,
+	  `PostalCode` VARCHAR(20),
+	  `Longitude` DECIMAL(18,12),
+	  `Latitude` DECIMAL(18,12),
+	  PRIMARY KEY(`id`)
+	) ENGINE=InnoDB;
+
 ### companies*
-Each `company` has a feedback page and general contact information. Payment is done per company.
+Payment is done per company.
 
 	CREATE TABLE `companies` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
-          `CategoryID`,
-	  `Plan`,
-	  `Active`,
-	  `url` etc...
-	  `website`
-	  `phone`
+	  `CategoryID` INT(11) NOT NULL,
+	  `Plan` TINYINT NOT NULL DEFAULT 0,
+	  `Active` BIT(1) NOT NULL DEFAULT 0,
+	  `Website` VARCHAR(100) NULL,
+	  `PhoneNumber` VARCHAR(50),
+	  `ExpiryDate` DATETIME NULL,
+	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
-### business_categories*
-Types of business, e.g. Restaurant, Hotel, Doctor's Office. A business can only have one category but multiple keywords which describe the business.
+### stores
+An individual location, connected to a feedback page.
 
-	CREATE TABLE `business_categories` (
-	  `id`,
-	  `Title`
+	CREATE TABLE `stores` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `Active` BIT(1) NOT NULL DEFAULT 0,
+	  `URLName` VARCHAR(50) NULL,
+	  `Website` VARCHAR(100) NULL,
+	  `PhoneNumber` VARCHAR(50) NULL,
+	  `LocationID` INT(11) NULL,
+	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
+### company_categories*
+Types of companies, e.g. Restaurant, Hotel, Doctor's Office. A business can only have one category but multiple keywords which describe the business.
 
-### business_keywords*
+	CREATE TABLE `company_categories` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `Title` VARCHAR(100) NOT NULL,
+	  PRIMARY KEY(`id`)
+	) ENGINE=InnoDB;
+
+### company_keywords*
 List of possible keywords that can be associated with a company, e.g. "Fine Dining", "Indian Cuisine".
 
-	CREATE TABLE `business_keywords` (
-	  `id`,
-	  `Title`,
-	  `CategoryID`
+	CREATE TABLE `company_keywords` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `Title` VARCHAR(100) NOT NULL,
+	  `CategoryID` INT(11) NOT NULL,
+	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
-### business_keywords_link*
-Links a business keyword with a `company`.
+### company_keywords_link*
+Links a company keyword with a `company`.
 
-	CREATE TABLE `business_keywords_link` (
-	  `id`,
-	  `BusinessKeywordID`,
-	  `CompanyID`
+	CREATE TABLE `company_keywords_link` (
+		`id` INT(11) NOT NULL AUTO_INCREMENT,
+		`CompanyKeywordID` INT(11) NOT NULL,
+		`CompanyID` INT(11) NOT NULL,
+		PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
 ### accounts*
@@ -200,10 +228,12 @@ Individual accounts. Each account is connected to one `company` and can have dif
 
 	CREATE TABLE `accounts` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
-	  `FirstName`,
-	  `LastName`,
-	  `EmailAddress`,
-	  `Password`,
-	  `CompanyID`,
-	  `Permissions` ENUM
+	  `FirstName` VARCHAR(100) NULL,
+	  `LastName` VARCHAR(100) NULL,
+	  `EmailAddress` VARCHAR(100) NULL,
+	  `Password` VARCHAR(130) NOT NULL,
+	  `CompanyID` INT(11) NULL,
+	  `StoreID` INT(11) NULL,
+	  `Permissions` BIT(8),
+	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
