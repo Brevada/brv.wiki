@@ -7,7 +7,7 @@ PHP MySQLi is used to connect to a MySQL database. The connection occurs in [fra
 * Column names are camel-cased (starting with an uppercase), with the exception of `id`.
 
 # Tables
-_*_ denotes the table is under development and not production ready. It may still need to be implemented in the production server.
+_*_ this is the current setup of the development server as of m1/database_restructure
 
 ### tablets
 Connects physical tablets with a user.
@@ -15,9 +15,9 @@ Connects physical tablets with a user.
 	CREATE TABLE IF NOT EXISTS `tablets` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `SerialCode` VARCHAR(80) NOT NULL,
-	  `UserID` INT(11) NOT NULL,
+	  `StoreID` INT(11) NOT NULL,
 	  PRIMARY KEY (`id`),
-	  FOREIGN KEY (`UserID`) REFERENCES users(`id`)
+	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
 		ON DELETE CASCADE
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
@@ -31,11 +31,11 @@ _Not in use._ Table associated with `dashboard`. Can be used to store personaliz
 	) ENGINE=InnoDB;
 
 ### dashboard
-Latest calculated data.
+Latest calculated data 'at a glance'.
 
 	CREATE TABLE IF NOT EXISTS `dashboard` (
 	   `id` INT(11) NOT NULL AUTO_INCREMENT,
-	   `OwnerID` INT(11) NULL,
+	   `StoreID` INT(11) NULL,
 	   `SettingsID` INT(11) NULL,
 	   `Data_Overall4W` FLOAT(5,2) NULL DEFAULT 0,
 	   `Data_OverallAll` FLOAT(5,2) NULL DEFAULT 0,
@@ -44,7 +44,7 @@ Latest calculated data.
 	   FOREIGN KEY (`SettingsID`) REFERENCES dashboard_settings(`id`)
 		 ON DELETE CASCADE
 		 ON UPDATE CASCADE,
-	   FOREIGN KEY (`OwnerID`) REFERENCES users(`id`)
+	   FOREIGN KEY (`OwnerID`) REFERENCES stores(`id`)
 		 ON DELETE CASCADE
 		 ON UPDATE CASCADE
 	) ENGINE=InnoDB;
@@ -64,7 +64,7 @@ Individual aspect information, including latest calculated data.
 
 	CREATE TABLE IF NOT EXISTS `aspects` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
-	  `OwnerID` INT(11) NULL,
+	  `StoreID` INT(11) NULL,
 	  `AspectTypeID` INT(11) NULL,
 	  `Description` VARCHAR(200) NULL DEFAULT '',
 	  `Active` BIT NULL DEFAULT 1,
@@ -76,7 +76,7 @@ Individual aspect information, including latest calculated data.
 	  `Data_Percent6M` FLOAT(5,2) NULL DEFAULT 0,
 	  `Data_Percent1Y` FLOAT(5,2) NULL DEFAULT 0,
 	  PRIMARY KEY (`id`),
-	  FOREIGN KEY (`OwnerID`) REFERENCES users(`id`)
+	  FOREIGN KEY (`OwnerID`) REFERENCES stores(`id`)
 		ON DELETE SET NULL
 		ON UPDATE CASCADE,
 	  FOREIGN KEY (`AspectTypeID`) REFERENCES aspect_type(`id`)
@@ -113,11 +113,7 @@ Individual ratings made by users. Associated with an `aspect`.
 	  `Rating` FLOAT(5,2) NULL DEFAULT -1,
 	  `IPAddress` VARCHAR(45) NULL,
 	  `UserAgentID` INT(11) NULL,
-	  `Country` VARCHAR(60) NULL,
-	  `Province` VARCHAR(60) NULL,
-	  `City` VARCHAR(60) NULL,
-	  `Longitude` DECIMAL(18,12),
-	  `Latitude` DECIMAL(18,12),
+	  `LocationID` INT(11) NULL,
 	  PRIMARY KEY (`id`),
 	  FOREIGN KEY (`AspectID`) REFERENCES aspects(`id`)
 		ON DELETE SET NULL
@@ -127,15 +123,18 @@ Individual ratings made by users. Associated with an `aspect`.
 		ON UPDATE CASCADE,
 	  FOREIGN KEY (`UserAgentID`) REFERENCES user_agents(`id`)
 		ON DELETE SET NULL
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`LocationID`) REFERENCES locations(`id`)
+		ON DELETE SET NULL
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### subscriptions*
-Subscribed user information.
+### subscriptions
+Subscribed user information. `UniqueCode`, although currently unused, will be referenced by the unsubscribe system (non-existent as of **July 25, 2015**).
 
 	CREATE TABLE `subscriptions` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
-	  `UserID` INT(11) NULL,
+	  `StoreID` INT(11) NULL,
 	  `Date` DATETIME NULL,
 	  `EmailAddress` VARCHAR(100) NOT NULL,
 	  `IPAddress` VARCHAR(45) NULL,
@@ -143,7 +142,7 @@ Subscribed user information.
 	  `LocationID` INT(11) NULL,
 	  `UniqueCode` VARCHAR(20) NULL,
 	  PRIMARY KEY (`id`),
-	  FOREIGN KEY (`UserID`) REFERENCES users(`id`)
+	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
 		ON DELETE SET NULL
 		ON UPDATE CASCADE,
 	  FOREIGN KEY (`UserAgentID`) REFERENCES user_agents(`id`)
@@ -154,7 +153,7 @@ Subscribed user information.
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### locations*
+### locations
 
 	CREATE TABLE `locations` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -167,7 +166,7 @@ Subscribed user information.
 	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
-### companies*
+### companies
 Payment is done per company.
 
 	CREATE TABLE `companies` (
@@ -178,23 +177,33 @@ Payment is done per company.
 	  `Website` VARCHAR(100) NULL,
 	  `PhoneNumber` VARCHAR(50),
 	  `ExpiryDate` DATETIME NULL,
-	  PRIMARY KEY(`id`)
+	  PRIMARY KEY(`id`),
+	  FOREIGN KEY (`CategoryID`) REFERENCES company_categories(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### stores*
+### stores
 An individual location, connected to a feedback page.
 
 	CREATE TABLE `stores` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `CompanyID` INT(11) NOT NULL,
 	  `Active` BIT(1) NOT NULL DEFAULT 0,
-	  `URLName` VARCHAR(50) NULL,
+	  `URLName` VARCHAR(100) NULL,
 	  `Website` VARCHAR(100) NULL,
 	  `PhoneNumber` VARCHAR(50) NULL,
 	  `LocationID` INT(11) NULL,
-	  PRIMARY KEY(`id`)
+	  PRIMARY KEY(`id`),
+	  FOREIGN KEY (`LocationID`) REFERENCES locations(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### company_categories*
+### company_categories
 Types of companies, e.g. Restaurant, Hotel, Doctor's Office. A business can only have one category but multiple keywords which describe the business.
 
 	CREATE TABLE `company_categories` (
@@ -203,27 +212,36 @@ Types of companies, e.g. Restaurant, Hotel, Doctor's Office. A business can only
 	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
-### company_keywords*
+### company_keywords
 List of possible keywords that can be associated with a company, e.g. "Fine Dining", "Indian Cuisine".
 
 	CREATE TABLE `company_keywords` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `Title` VARCHAR(100) NOT NULL,
 	  `CategoryID` INT(11) NOT NULL,
-	  PRIMARY KEY(`id`)
+	  PRIMARY KEY(`id`),
+	  FOREIGN KEY (`CategoryID`) REFERENCES company_categories(`id`)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### company_keywords_link*
+### company_keywords_link
 Links a company keyword with a `company`.
 
 	CREATE TABLE `company_keywords_link` (
-		`id` INT(11) NOT NULL AUTO_INCREMENT,
-		`CompanyKeywordID` INT(11) NOT NULL,
-		`CompanyID` INT(11) NOT NULL,
-		PRIMARY KEY(`id`)
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `CompanyKeywordID` INT(11) NOT NULL,
+	  `CompanyID` INT(11) NOT NULL,
+	  PRIMARY KEY(`id`),
+	  FOREIGN KEY (`CompanyKeywordID`) REFERENCES company_keywords(`id`)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### accounts*
+### accounts
 Individual accounts. Each account is connected to one `company` and can have different permissions e.g. manager, owner, CEO, COO, etc...
 
 	CREATE TABLE `accounts` (
@@ -235,5 +253,25 @@ Individual accounts. Each account is connected to one `company` and can have dif
 	  `CompanyID` INT(11) NULL,
 	  `StoreID` INT(11) NULL,
 	  `Permissions` BIT(8),
-	  PRIMARY KEY(`id`)
+	  PRIMARY KEY(`id`),
+	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### payments
+Records all payments made to Brevada by companies.
+
+__*__ Incomplete table.
+
+	CREATE TABLE `payments` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `CompanyID` INT(11) NOT NULL,
+	  PRIMARY KEY(`id`),
+	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
