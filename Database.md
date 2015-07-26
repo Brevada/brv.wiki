@@ -171,7 +171,7 @@ Payment is done per company.
 
 	CREATE TABLE `companies` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
-	  `CategoryID` INT(11) NOT NULL,
+	  `CategoryID` INT(11) NULL,
 	  `Plan` TINYINT NOT NULL DEFAULT 0,
 	  `Active` BIT(1) NOT NULL DEFAULT 0,
 	  `Website` VARCHAR(100) NULL,
@@ -188,7 +188,7 @@ An individual location, connected to a feedback page.
 
 	CREATE TABLE `stores` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
-	  `CompanyID` INT(11) NOT NULL,
+	  `CompanyID` INT(11) NULL,
 	  `Active` BIT(1) NOT NULL DEFAULT 0,
 	  `URLName` VARCHAR(100) NULL,
 	  `Website` VARCHAR(100) NULL,
