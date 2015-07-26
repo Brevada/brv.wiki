@@ -44,7 +44,7 @@ Latest calculated data 'at a glance'.
 	   FOREIGN KEY (`SettingsID`) REFERENCES dashboard_settings(`id`)
 		 ON DELETE CASCADE
 		 ON UPDATE CASCADE,
-	   FOREIGN KEY (`OwnerID`) REFERENCES stores(`id`)
+	   FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
 		 ON DELETE CASCADE
 		 ON UPDATE CASCADE
 	) ENGINE=InnoDB;
@@ -76,7 +76,7 @@ Individual aspect information, including latest calculated data.
 	  `Data_Percent6M` FLOAT(5,2) NULL DEFAULT 0,
 	  `Data_Percent1Y` FLOAT(5,2) NULL DEFAULT 0,
 	  PRIMARY KEY (`id`),
-	  FOREIGN KEY (`OwnerID`) REFERENCES stores(`id`)
+	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
 		ON DELETE SET NULL
 		ON UPDATE CASCADE,
 	  FOREIGN KEY (`AspectTypeID`) REFERENCES aspect_type(`id`)
