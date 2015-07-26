@@ -270,11 +270,11 @@ __*__ Incomplete table.
 	CREATE TABLE `payments` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `Date` DATETIME NOT NULL,
-	  `CompanyID` INT(11) NOT NULL,
+	  `CompanyID` INT(11) NULL,
 	  `Value` INT(11) NOT NULL,
 	  `Currency` ENUM('CAD', 'USD') NOT NULL,
 	  PRIMARY KEY(`id`),
 	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
-		ON DELETE CASCADE
+		ON DELETE SET NULL
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
