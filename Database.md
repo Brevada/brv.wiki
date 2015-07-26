@@ -160,9 +160,9 @@ Subscribed user information. `UniqueCode`, although currently unused, will be re
 	  `Country` VARCHAR(60) NULL,
 	  `Province` VARCHAR(60) NULL,
 	  `City` VARCHAR(60) NULL,
-	  `PostalCode` VARCHAR(20),
-	  `Longitude` DECIMAL(18,12),
-	  `Latitude` DECIMAL(18,12),
+	  `PostalCode` VARCHAR(20) NULL,
+	  `Longitude` DECIMAL(18,12) NULL,
+	  `Latitude` DECIMAL(18,12) NULL,
 	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
