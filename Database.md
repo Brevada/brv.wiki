@@ -254,7 +254,7 @@ Individual accounts. Each account is connected to one `company` and can have dif
 	  `Password` VARCHAR(130) NOT NULL,
 	  `CompanyID` INT(11) NULL,
 	  `StoreID` INT(11) NULL,
-	  `Permissions` BIT(8),
+	  `Permissions` TINYINT(3) UNSIGNED NOT NULL DEFAULT 82,
 	  PRIMARY KEY(`id`),
 	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
 		ON DELETE CASCADE
