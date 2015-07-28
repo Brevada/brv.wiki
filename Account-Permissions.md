@@ -13,4 +13,14 @@ Account permissions are stored in a TINYINT column in the [`accounts`](https://g
 * 254 - User can edit data in back-end system
 * 255 - User is full administrator
 
-CONSTANTS denoting each permission level is used in the framework/classes/Permissions.php.
+CONSTANTS denoting each permission level is located in the class framework/classes/Permissions.php:
+
+	const LOGIN_ACCESS = 1;
+	const VIEW_STORE = 2;
+	const MODIFY_STORE = 3;
+	const VIEW_COMPANY = 80;
+	const MODIFY_COMPANY_STORES = 81;
+	const MODIFY_COMPANY = 82; /* Default. */
+	const VIEW_ADMIN = 253;
+	const EDIT_ADMIN = 254;
+	const FULL_ADMIN = 255;
