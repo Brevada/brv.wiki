@@ -13,3 +13,4 @@
 * Food Variety
 * Drink Selection
 * Quality
+* Wait Time (not added)
