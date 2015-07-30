@@ -280,3 +280,19 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 		ON DELETE SET NULL
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
+
+### promo_codes
+
+	CREATE TABLE `promo_codes` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `DateIssued` DATETIME NOT NULL,
+	  `IssuerID` INT(11) NULL,
+	  `Discount` INT(11) NOT NULL,
+	  `Used` BIT(1) NOT NULL DEFAULT 0,
+	  `Code` VARCHAR(50) NOT NULL,
+	  PRIMARY KEY(`id`),
+	  FOREIGN KEY (`IssuerID`) REFERENCES accounts(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
