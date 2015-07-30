@@ -264,17 +264,17 @@ Individual accounts. Each account is connected to one `company` and can have dif
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
-### payments
-Records all payments made to Brevada by companies. `value` is stored in cents, preferably CAD. Note that ENUM is _case-sensitive_.
+### transactions
+Records all transactions. `value` is stored in cents, preferably CAD. Note that ENUM is _case-sensitive_.
 
-__*__ Incomplete table.
-
-	CREATE TABLE `payments` (
+	CREATE TABLE `transactions` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `Date` DATETIME NOT NULL,
 	  `CompanyID` INT(11) NULL,
 	  `Value` INT(11) NOT NULL,
 	  `Currency` ENUM('CAD', 'USD') NOT NULL,
+	  `Confirmed` BIT(1) NOT NULL DEFAULT 0,
+	  `Product` VARCHAR(100) NULL,
 	  PRIMARY KEY(`id`),
 	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
 		ON DELETE SET NULL
