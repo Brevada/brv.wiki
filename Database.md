@@ -16,6 +16,7 @@ Connects physical tablets with a user.
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `SerialCode` VARCHAR(80) NOT NULL,
 	  `StoreID` INT(11) NOT NULL,
+	  `Status` VARCHAR(50) NOT NULL DEFAULT '',
 	  PRIMARY KEY (`id`),
 	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
 		ON DELETE CASCADE
@@ -173,7 +174,7 @@ Payment is done per company.
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `Name` VARCHAR(200) NOT NULL DEFAULT '',
 	  `CategoryID` INT(11) NULL,
-	  `Plan` TINYINT NOT NULL DEFAULT 0,
+	  `FeaturesID` INT(11) NULL,
 	  `Active` BIT(1) NOT NULL DEFAULT 0,
 	  `Website` VARCHAR(100) NULL,
 	  `PhoneNumber` VARCHAR(50),
@@ -181,7 +182,20 @@ Payment is done per company.
 	  PRIMARY KEY(`id`),
 	  FOREIGN KEY (`CategoryID`) REFERENCES company_categories(`id`)
 		ON DELETE SET NULL
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`FeaturesID`) REFERENCES company_features(`id`)
+		ON DELETE SET NULL
 		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### company_features
+
+	CREATE TABLE `company_features` (
+	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `MaxTablets` INT(11) NOT NULL DEFAULT 0,
+	  `MaxAccounts` INT(11) NOT NULL DEFAULT 0,
+	  `MaxStores` INT(11) NOT NULL DEFAULT 0,
+	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
 ### stores
@@ -295,4 +309,3 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 		ON DELETE SET NULL
 		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
-
