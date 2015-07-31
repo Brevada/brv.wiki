@@ -235,6 +235,7 @@ List of possible keywords that can be associated with a company, e.g. "Fine Dini
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `Title` VARCHAR(100) NOT NULL,
 	  `CategoryID` INT(11) NOT NULL,
+	  `Aliases` VARCHAR(200) NULL,
 	  PRIMARY KEY(`id`),
 	  FOREIGN KEY (`CategoryID`) REFERENCES company_categories(`id`)
 		ON DELETE CASCADE
