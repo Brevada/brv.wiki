@@ -9,7 +9,7 @@
 * Bar - Pub
 * Steakhouse - Grill, Steak
 * Seafood - Fish, Shrimp, Lobster
-* Fine Dining
+* Fine Dining - Reservations
 * Italian Cuisine - Italian
 * French Cuisine - French
 * Greek Cuisine - Greek
