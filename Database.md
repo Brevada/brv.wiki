@@ -143,6 +143,7 @@ Subscribed user information. `UniqueCode`, although currently unused, will be re
 	  `UserAgentID` INT(11) NULL,
 	  `LocationID` INT(11) NULL,
 	  `UniqueCode` VARCHAR(20) NULL,
+	  `SessionCode` VARCHAR(100) NULL,
 	  PRIMARY KEY (`id`),
 	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
 		ON DELETE SET NULL
