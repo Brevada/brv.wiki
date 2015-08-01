@@ -291,7 +291,8 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 	  `Product` VARCHAR(100) NULL,
 	  `Confirmed` BIT(1) NOT NULL DEFAULT 0,
 	  `PaypalTransactionID` VARCHAR(20) NULL,
-	  `PaypalPayerEmail` VARCHAR(100) NULL
+	  `PaypalPayerEmail` VARCHAR(100) NULL,
+	  `Fraud` VARCHAR(500) NULL,
 	  PRIMARY KEY(`id`),
 	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
 		ON DELETE SET NULL
