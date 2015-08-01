@@ -288,8 +288,9 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 	  `CompanyID` INT(11) NULL,
 	  `Value` INT(11) NOT NULL,
 	  `Currency` ENUM('CAD', 'USD') NOT NULL,
-	  `Confirmed` BIT(1) NOT NULL DEFAULT 0,
 	  `Product` VARCHAR(100) NULL,
+	  `PaypalTransactionID` VARCHAR(20) NULL,
+	  `PaypalPayerEmail` VARCHAR(100) NULL
 	  PRIMARY KEY(`id`),
 	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
 		ON DELETE SET NULL
