@@ -303,9 +303,10 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `DateIssued` DATETIME NOT NULL,
 	  `IssuerID` INT(11) NULL,
-	  `Discount` INT(11) NOT NULL,
+	  `DiscountedValue` INT(11) NOT NULL,
 	  `Used` BIT(1) NOT NULL DEFAULT 0,
 	  `Code` VARCHAR(50) NOT NULL,
+	  `PaypalItemName` VARCHAR(100) NULL,
 	  PRIMARY KEY(`id`),
 	  FOREIGN KEY (`IssuerID`) REFERENCES accounts(`id`)
 		ON DELETE SET NULL
