@@ -115,6 +115,7 @@ Individual ratings made by users. Associated with an `aspect`.
 	  `IPAddress` VARCHAR(45) NULL,
 	  `UserAgentID` INT(11) NULL,
 	  `LocationID` INT(11) NULL,
+	  `SessionCode` VARCHAR(100) NULL,
 	  PRIMARY KEY (`id`),
 	  FOREIGN KEY (`AspectID`) REFERENCES aspects(`id`)
 		ON DELETE SET NULL
