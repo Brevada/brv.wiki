@@ -289,6 +289,7 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 	  `Value` INT(11) NOT NULL,
 	  `Currency` ENUM('CAD', 'USD') NOT NULL,
 	  `Product` VARCHAR(100) NULL,
+	  `Confirmed` BIT(1) NOT NULL DEFAULT 0,
 	  `PaypalTransactionID` VARCHAR(20) NULL,
 	  `PaypalPayerEmail` VARCHAR(100) NULL
 	  PRIMARY KEY(`id`),
