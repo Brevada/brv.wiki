@@ -174,6 +174,7 @@ Payment is done per company.
 
 	CREATE TABLE `companies` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `DateCreated` DATETIME NULL,
 	  `Name` VARCHAR(200) NOT NULL DEFAULT '',
 	  `CategoryID` INT(11) NULL,
 	  `FeaturesID` INT(11) NULL,
@@ -205,6 +206,7 @@ An individual location, connected to a feedback page.
 
 	CREATE TABLE `stores` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `DateCreated` DATETIME NULL,
 	  `Name` VARCHAR(200) NOT NULL DEFAULT '',
 	  `CompanyID` INT(11) NULL,
 	  `Active` BIT(1) NOT NULL DEFAULT 0,
@@ -265,6 +267,7 @@ Individual accounts. Each account is connected to one `company` and can have dif
 
 	CREATE TABLE `accounts` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
+	  `DateCreated` DATETIME NULL,
 	  `FirstName` VARCHAR(100) NULL,
 	  `LastName` VARCHAR(100) NULL,
 	  `EmailAddress` VARCHAR(100) NULL,
