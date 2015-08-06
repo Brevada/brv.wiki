@@ -1,3 +1,5 @@
+__NOTE:__ Multilingual support is not yet available in this version of the email system. This will be fixed shortly.
+
 A few actions in Brevada will automatically send out emails. All emails are generated from templates stored in `/framework/emails` as HTML files. The directory `/framework/emails` should have the modifier `0600` to restrict public access.
 
 To send a message, use the `Email` class. The order _between_ `build()` and `send()` does not matter.
