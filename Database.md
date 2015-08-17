@@ -15,7 +15,7 @@ Connects physical tablets with a user.
 	CREATE TABLE IF NOT EXISTS `tablets` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `SerialCode` VARCHAR(80) NOT NULL,
-	  `StoreID` INT(11) NOT NULL,
+	  `StoreID` INT(11) NULL,
 	  `Status` VARCHAR(50) NOT NULL DEFAULT '',
 	  PRIMARY KEY (`id`),
 	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
@@ -198,6 +198,7 @@ Payment is done per company.
 	  `MaxTablets` INT(11) NOT NULL DEFAULT 0,
 	  `MaxAccounts` INT(11) NOT NULL DEFAULT 0,
 	  `MaxStores` INT(11) NOT NULL DEFAULT 0,
+	  `EmailRequest` BIT(1) NOT NULL DEFAULT 0,
 	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
