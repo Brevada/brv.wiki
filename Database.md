@@ -76,6 +76,7 @@ Individual aspect information, including latest calculated data.
 	  `Data_Percent4W` FLOAT(5,2) NULL DEFAULT 0,
 	  `Data_Percent6M` FLOAT(5,2) NULL DEFAULT 0,
 	  `Data_Percent1Y` FLOAT(5,2) NULL DEFAULT 0,
+	  `Data_Bucket` TEXT NULL,
 	  PRIMARY KEY (`id`),
 	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
 		ON DELETE SET NULL
