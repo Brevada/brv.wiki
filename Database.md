@@ -133,7 +133,7 @@ Individual ratings made by users. Associated with an `aspect`.
 	) ENGINE=InnoDB;
 
 ### subscriptions
-Subscribed user information. `UniqueCode`, although currently unused, will be referenced by the unsubscribe system (non-existent as of **July 25, 2015**).
+Subscribed user information. `UniqueCode`, although currently unused, will be referenced by the unsubscribe system.
 
 	CREATE TABLE `subscriptions` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
