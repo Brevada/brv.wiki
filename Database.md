@@ -2,12 +2,12 @@ PHP MySQLi is used to connect to a MySQL database. The connection occurs in [fra
 
 # Table Specifications
 * ENGINE = InnoDB
-* All tables require an `id INT(11) NOT NULL AUTO_INCREMENT`
+* Most tables require an `id INT(11) NOT NULL AUTO_INCREMENT`
 * Table names are lowercase; whitespace is denoted by an underscore.
 * Column names are camel-cased (starting with an uppercase), with the exception of `id`.
 
 # Tables
-_*_ this is the current setup of the development server as of m1/database_restructure
+_*_ The schema reflects the latest development branches, including in-progress pull requests.
 
 ### tablets
 Connects physical tablets with a user.
@@ -24,7 +24,7 @@ Connects physical tablets with a user.
 	) ENGINE=InnoDB;
 
 ### dashboard_settings
-_Not in use._ Table associated with `dashboard`. Can be used to store personalization settings.
+_Not in use._ Table associated with `dashboard`. Can be used to store store and dashboard specific settings.
 
 	CREATE TABLE IF NOT EXISTS `dashboard_settings` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -32,7 +32,7 @@ _Not in use._ Table associated with `dashboard`. Can be used to store personaliz
 	) ENGINE=InnoDB;
 
 ### dashboard
-Latest calculated data 'at a glance'.
+Latest calculated data 'at a glance'. The 'at a glance' columns may be removed in [Line Graphs PR #87](https://github.com/RobbieGoldfarb/brv/pull/87).
 
 	CREATE TABLE IF NOT EXISTS `dashboard` (
 	   `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -61,7 +61,7 @@ Types of possible aspects from which users can choose.
 	) ENGINE=InnoDB;
 
 ### aspects
-Individual aspect information, including latest calculated data.
+Individual aspect information, including latest calculated data. Note that all `Data_*` fields will most likely be replaced with a new data framework in [Line Graphs PR #87](https://github.com/RobbieGoldfarb/brv/pull/87) (with the possible exception of `Data_AttentionScore`).
 
 	CREATE TABLE IF NOT EXISTS `aspects` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -158,6 +158,7 @@ Subscribed user information. `UniqueCode`, although currently unused, will be re
 	) ENGINE=InnoDB;
 
 ### locations
+_*_ This can be utilized more effectively in the future. As of Dec. 6, 2015, GPS co-ordinates are not recorded.
 
 	CREATE TABLE `locations` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -320,4 +321,24 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 	  FOREIGN KEY (`IssuerID`) REFERENCES accounts(`id`)
 		ON DELETE SET NULL
 		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### data_cache
+`DaysBack` refers to the number of days from `EndDate`. `Domain_AspectID` refers to the Aspect's type id. `NULL` is treated as a wild card. E.g. if `Domain_StoreID` is `NULL` but `Domain_CompanyID` is not `NULL`, this would refer to all stores belonging to the specific company. Likewise, if `EndDate` is `NULL`, it refers to the present date (which is constantly changing). `DaysBack` being `NULL` refers to the beginning of time to the `EndDate`.
+
+	CREATE TABLE data_cache (
+		`DaysBack` INT DEFAULT NULL,
+		`EndDate` DATETIME DEFAULT NULL,
+		`LastModified` DATETIME DEFAULT NULL,
+		`Domain_AspectID` INT DEFAULT NULL,
+		`Domain_StoreID` INT DEFAULT NULL,
+		`Domain_CompanyID` INT DEFAULT NULL,
+		`Domain_IndustryID` INT DEFAULT NULL,
+		`NumberOfClusters` INT DEFAULT NULL,
+		`CachedData` TEXT DEFAULT NULL,
+		PRIMARY KEY (
+			`DaysBack`, `EndDate`, `Domain_AspectID`,
+			`Domain_StoreID`, `Domain_CompanyID`,
+			`Domain_IndustryID`, `Domain_IndustryID`
+		)
 	) ENGINE=InnoDB;
