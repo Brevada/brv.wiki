@@ -335,6 +335,7 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 		`Domain_CompanyID` INT DEFAULT NULL,
 		`Domain_IndustryID` INT DEFAULT NULL,
 		`NumberOfClusters` INT DEFAULT NULL,
+		`TotalAverage` FLOAT(5,2) DEFAULT 0,
 		`CachedData` TEXT DEFAULT NULL,
 		PRIMARY KEY (
 			`DaysBack`, `EndDate`, `Domain_AspectID`,
