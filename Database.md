@@ -32,15 +32,11 @@ _Not in use._ Table associated with `dashboard`. Can be used to store store and 
 	) ENGINE=InnoDB;
 
 ### dashboard
-Latest calculated data 'at a glance'. The 'at a glance' columns may be removed in [Line Graphs PR #87](https://github.com/RobbieGoldfarb/brv/pull/87).
 
 	CREATE TABLE IF NOT EXISTS `dashboard` (
 	   `id` INT(11) NOT NULL AUTO_INCREMENT,
 	   `StoreID` INT(11) NULL,
 	   `SettingsID` INT(11) NULL,
-	   `Data_Overall4W` FLOAT(5,2) NULL DEFAULT 0,
-	   `Data_OverallAll` FLOAT(5,2) NULL DEFAULT 0,
-	   `Data_RelativeBenchmark` FLOAT(5,2) NULL DEFAULT 0,
 	   PRIMARY KEY (`id`),
 	   FOREIGN KEY (`SettingsID`) REFERENCES dashboard_settings(`id`)
 		 ON DELETE CASCADE
@@ -61,7 +57,7 @@ Types of possible aspects from which users can choose.
 	) ENGINE=InnoDB;
 
 ### aspects
-Individual aspect information, including latest calculated data. Note that all `Data_*` fields will most likely be replaced with a new data framework in [Line Graphs PR #87](https://github.com/RobbieGoldfarb/brv/pull/87) (with the possible exception of `Data_AttentionScore`).
+Individual aspect information.
 
 	CREATE TABLE IF NOT EXISTS `aspects` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -69,14 +65,6 @@ Individual aspect information, including latest calculated data. Note that all `
 	  `AspectTypeID` INT(11) NULL,
 	  `Description` VARCHAR(200) NULL DEFAULT '',
 	  `Active` BIT NULL DEFAULT 1,
-	  `Data_LastUpdate` INT(11) NULL DEFAULT 0,
-	  `Data_RatingPercent` FLOAT(5,2) NULL DEFAULT 0,
-	  `Data_RatingPercentOther` FLOAT(5,2) NULL DEFAULT 0,
-	  `Data_AttentionScore` FLOAT(5,2) NULL DEFAULT 0,
-	  `Data_Percent4W` FLOAT(5,2) NULL DEFAULT 0,
-	  `Data_Percent6M` FLOAT(5,2) NULL DEFAULT 0,
-	  `Data_Percent1Y` FLOAT(5,2) NULL DEFAULT 0,
-	  `Data_Bucket` TEXT NULL,
 	  PRIMARY KEY (`id`),
 	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
 		ON DELETE SET NULL
