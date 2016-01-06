@@ -332,3 +332,16 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 			`Domain_IndustryID`
 		)
 	) ENGINE=InnoDB;
+
+### support
+
+	CREATE TABLE `support` (
+		`id` INT(11) NOT NULL AUTO_INCREMENT,
+		`AccountID` INT(11) NULL,
+		`Date` DATETIME NOT NULL,
+		`Message` TEXT NOT NULL,
+		PRIMARY KEY(`id`),
+		FOREIGN KEY (`AccountID`) REFERENCES accounts(`id`)
+			ON DELETE SET NULL
+			ON UPDATE CASCADE
+	) ENGINE=InnoDB;
