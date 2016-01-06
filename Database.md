@@ -352,11 +352,11 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 	CREATE TABLE `support_responses` (
 		`id` INT(11) NOT NULL AUTO_INCREMENT,
 		`SupportID` INT(11) NULL,
-		`EmployeeID` INT(11) NULL,
+		`AccountID` INT(11) NULL,
 		`Date` DATETIME NOT NULL,
 		`Message` TEXT NOT NULL,
 		PRIMARY KEY(`id`),
-		FOREIGN KEY (`EmployeeID`) REFERENCES accounts(`id`)
+		FOREIGN KEY (`AccountID`) REFERENCES accounts(`id`)
 			ON DELETE SET NULL
 			ON UPDATE CASCADE,
 		FOREIGN KEY (`SupportID`) REFERENCES support(`id`)
