@@ -363,3 +363,31 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 			ON DELETE SET NULL
 			ON UPDATE CASCADE
 	) ENGINE=InnoDB;
+
+### notification_type
+
+	CREATE TABLE `notification_type` (
+		`id` INT(11) AUTO_INCREMENT NOT NULL,
+		`Title` VARCHAR(100) NULL,
+		`Icon` VARCHAR(100) NULL,
+		PRIMARY KEY(`id`)
+	) ENGINE=InnoDB;
+
+### notifications
+
+	CREATE TABLE `notifications` (
+		`id` INT(11) AUTO_INCREMENT NOT NULL,
+		`ToAccount` INT(11) NOT NULL,
+		`NType` INT(11) NOT NULL,
+		`Dismissed` BIT NOT NULL DEFAULT 0,
+		`Silent` BIT NOT NULL DEFAULT 0,
+		`Title` VARCHAR(255) NOT NULL,
+		`Description` TEXT NULL,
+		PRIMARY KEY(`id`),
+		FOREIGN KEY (`ToAccount`) REFERENCES accounts(`id`)
+			ON DELETE CASCADE
+			ON UPDATE CASCADE,
+		FOREIGN KEY (`NType`) REFERENCES notification_type(`id`)
+			ON DELETE CASCADE
+			ON UPDATE CASCADE
+	) ENGINE=InnoDB;
