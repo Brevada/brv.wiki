@@ -383,6 +383,7 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 		`Silent` BIT NOT NULL DEFAULT 0,
 		`Title` VARCHAR(255) NOT NULL,
 		`Description` TEXT NULL,
+		`Date` DATETIME NOT NULL,
 		PRIMARY KEY(`id`),
 		FOREIGN KEY (`ToAccount`) REFERENCES accounts(`id`)
 			ON DELETE CASCADE
@@ -391,3 +392,4 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 			ON DELETE CASCADE
 			ON UPDATE CASCADE
 	) ENGINE=InnoDB;
+
