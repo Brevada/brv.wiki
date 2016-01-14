@@ -17,10 +17,33 @@ Connects physical tablets with a user.
 	  `SerialCode` VARCHAR(80) NOT NULL,
 	  `StoreID` INT(11) NULL,
 	  `Status` VARCHAR(50) NOT NULL DEFAULT '',
+	  `OnlineSince` INT(11) NULL,
+	  `BatteryPercent` FLOAT(5,2) NULL,
+	  `BatteryPluggedIn` BIT(1) NULL,
+	  `PositionLatitude` DECIMAL(18,12) NULL,
+	  `PositionLongitude` DECIMAL(18,12) NULL,
+	  `PositionTimestamp` INT(11) NULL,
+	  `StoredDataCount` INT(11) NULL DEFAULT 0,
+	  `DeviceVersion` VARCHAR(30) NULL,
+	  `DeviceModel` VARCHAR(50) NULL,
 	  PRIMARY KEY (`id`),
 	  FOREIGN KEY (`StoreID`) REFERENCES stores(`id`)
 		ON DELETE CASCADE
 		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### tablet_commands
+
+	CREATE TABLE `tablet_commands` (
+		`id` INT(11) AUTO_INCREMENT,
+		`TabletID` INT(11) NOT NULL,
+		`DateIssued` INT(11) NOT NULL,
+		`Command` VARCHAR(100) NOT NULL,
+		`Received` BIT NOT NULL DEFAULT 0,
+		PRIMARY KEY (`id`),
+		FOREIGN KEY (`TabletID`) REFERENCES tablets(`id`)
+			ON DELETE CASCADE
+			ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
 ### dashboard_settings
