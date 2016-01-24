@@ -416,3 +416,34 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 			ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
+### milestones
+
+	CREATE TABLE milestones (
+		`id` INT(11) NOT NULL AUTO_INCREMENT,
+		`StoreID` INT(11) NOT NULL,
+		`Title` VARCHAR(100) NOT NULL,
+		`Completed` BIT NOT NULL DEFAULT 0,
+		`FromDate` DATETIME NOT NULL,
+		`ToDate` DATETIME NOT NULL,
+		PRIMARY KEY(`id`),
+		FOREIGN KEY(`StoreID`) REFERENCES stores(`id`)
+			ON UPDATE CASCADE
+			ON DELETE CASCADE,
+		UNIQUE KEY(`StoreID`, `Title`, `FromDate`, `ToDate`)
+	) ENGINE=InnoDB;
+
+### milestone_aspects
+
+	CREATE TABLE milestone_aspects (
+		`id` INT(11) NOT NULL AUTO_INCREMENT,
+		`MilestoneID` INT(11) NOT NULL,
+		`AspectID` INT(11) NOT NULL,
+		PRIMARY KEY(`id`),
+		UNIQUE KEY(`MilestoneID`, `AspectID`),
+		FOREIGN KEY(`MilestoneID`) REFERENCES milestones(`id`)
+			ON UPDATE CASCADE
+			ON DELETE CASCADE,
+		FOREIGN KEY(`AspectID`) REFERENCES aspects(`id`)
+			ON UPDATE CASCADE
+			ON DELETE CASCADE
+	) ENGINE=InnoDB;
