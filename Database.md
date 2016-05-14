@@ -424,7 +424,7 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 		`Title` VARCHAR(100) NOT NULL,
 		`Completed` BIT NOT NULL DEFAULT 0,
 		`FromDate` DATETIME NOT NULL,
-		`ToDate` DATETIME NOT NULL,
+		`ToDate` DATETIME NULL,
 		PRIMARY KEY(`id`),
 		FOREIGN KEY(`StoreID`) REFERENCES stores(`id`)
 			ON UPDATE CASCADE
