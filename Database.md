@@ -422,7 +422,6 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 		`id` INT(11) NOT NULL AUTO_INCREMENT,
 		`StoreID` INT(11) NOT NULL,
 		`Title` VARCHAR(100) NOT NULL,
-		`Completed` BIT NOT NULL DEFAULT 0,
 		`FromDate` DATETIME NOT NULL,
 		`ToDate` DATETIME NULL,
 		PRIMARY KEY(`id`),
