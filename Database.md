@@ -18,6 +18,7 @@ Connects physical tablets with a user.
 	  `StoreID` INT(11) NULL,
 	  `Status` VARCHAR(50) NOT NULL DEFAULT '',
 	  `OnlineSince` INT(11) NULL,
+	  `IPAddress` VARCHAR(45) NULL,
 	  `BatteryPercent` FLOAT(5,2) NULL,
 	  `BatteryPluggedIn` BIT(1) NULL,
 	  `PositionLatitude` DECIMAL(18,12) NULL,
@@ -76,7 +77,11 @@ Types of possible aspects from which users can choose.
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `Title` VARCHAR(50) NULL DEFAULT '',
 	  `Description` VARCHAR(200) NULL,
-	  PRIMARY KEY (`id`)
+	  `CompanyID` INT(11) NULL,
+	  PRIMARY KEY (`id`),
+	   FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
+		 ON DELETE SET NULL
+		 ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
 ### aspects
@@ -103,7 +108,11 @@ Used by a few tables. Stores UserAgent data (can be a long string).
 	CREATE TABLE IF NOT EXISTS `user_agents` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
 	  `UserAgent` TEXT NULL,
-	  PRIMARY KEY (`id`)
+	  `TabletID` INT(11) NULL,
+	  PRIMARY KEY (`id`),
+	  FOREIGN KEY (`TabletID`) REFERENCES tablets(`id`)
+		ON DELETE SET NULL
+		ON UPDATE CASCADE
 	) ENGINE=InnoDB;
 
 ### feedback_text
@@ -211,7 +220,6 @@ Payment is done per company.
 	  `MaxTablets` INT(11) NOT NULL DEFAULT 0,
 	  `MaxAccounts` INT(11) NOT NULL DEFAULT 0,
 	  `MaxStores` INT(11) NOT NULL DEFAULT 0,
-	  `EmailRequest` BIT(1) NOT NULL DEFAULT 0,
 	  PRIMARY KEY(`id`)
 	) ENGINE=InnoDB;
 
@@ -228,13 +236,25 @@ An individual location, connected to a feedback page.
 	  `Website` VARCHAR(100) NULL,
 	  `PhoneNumber` VARCHAR(50) NULL,
 	  `LocationID` INT(11) NULL,
+	  `FeaturesID` INT(11) NULL,
 	  PRIMARY KEY(`id`),
 	  FOREIGN KEY (`LocationID`) REFERENCES locations(`id`)
 		ON DELETE SET NULL
 		ON UPDATE CASCADE,
 	  FOREIGN KEY (`CompanyID`) REFERENCES companies(`id`)
 		ON DELETE SET NULL
+		ON UPDATE CASCADE,
+	  FOREIGN KEY (`FeaturesID`) REFERENCES store_features(`id`)
+		ON DELETE CASCADE
 		ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### store_features
+
+	CREATE TABLE store_features (
+		`id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+		`CollectionTemplate` TEXT NULL,
+		`CollectionLocation` TINYINT(2) NULL
 	) ENGINE=InnoDB;
 
 ### company_categories
@@ -445,4 +465,25 @@ Records all transactions. `value` is stored in cents, preferably CAD. Note that 
 		FOREIGN KEY(`AspectID`) REFERENCES aspects(`id`)
 			ON UPDATE CASCADE
 			ON DELETE CASCADE
+	) ENGINE=InnoDB;
+
+### session_data
+Store additional data associated with a feedback session.
+
+	CREATE TABLE session_data (
+		`id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+		`SessionCode` VARCHAR(100) NOT NULL UNIQUE KEY,
+		`SubmissionTime` INT(11) NOT NULL
+	) ENGINE=InnoDB;
+
+### session_data_field
+The label is shown to the user while the key is used internally.
+
+	CREATE TABLE session_data_field (
+		`SessionDataID` INT(11) NOT NULL,
+		`DataLabel` VARCHAR(255) NOT NULL,
+		`DataKey` VARCHAR(255) NOT NULL,
+		`DataValueLarge` TEXT NULL,
+		`DataValueSmall` VARCHAR(255) NULL,
+		PRIMARY KEY (`SessionDataID`, `DataKey`)
 	) ENGINE=InnoDB;
