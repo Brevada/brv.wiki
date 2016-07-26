@@ -254,7 +254,8 @@ An individual location, connected to a feedback page.
 	CREATE TABLE store_features (
 		`id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
 		`CollectionTemplate` TEXT NULL,
-		`CollectionLocation` TINYINT(2) NULL
+		`CollectionLocation` TINYINT(2) NULL,
+		`SessionCheck` TINYINT(1) NOT NULL DEFAULT 1
 	) ENGINE=InnoDB;
 
 ### company_categories
