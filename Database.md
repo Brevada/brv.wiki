@@ -474,7 +474,8 @@ Store additional data associated with a feedback session.
 	CREATE TABLE session_data (
 		`id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
 		`SessionCode` VARCHAR(100) NOT NULL UNIQUE KEY,
-		`SubmissionTime` INT(11) NOT NULL
+		`SubmissionTime` INT(11) NOT NULL,
+		`Acknowledged` TINYINT(1) NOT NULL DEFAULT 0
 	) ENGINE=InnoDB;
 
 ### session_data_field
