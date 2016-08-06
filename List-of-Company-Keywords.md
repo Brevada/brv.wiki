@@ -15,3 +15,5 @@
 * Greek Cuisine - Greek
 * Chinese Cuisine - Chinese
 * Japanese Cuisine - Japanese, Sushi
+* Korean Cuisine - Korean
+* Wine - Sommelier
