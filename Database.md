@@ -255,7 +255,10 @@ An individual location, connected to a feedback page.
 		`id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
 		`CollectionTemplate` TEXT NULL,
 		`CollectionLocation` TINYINT(2) NULL,
-		`SessionCheck` TINYINT(1) NOT NULL DEFAULT 1
+		`SessionCheck` TINYINT(1) NOT NULL DEFAULT 1,
+		`WelcomeMessage` TEXT NULL,
+		`AllowComments` TINYINT(1) NOT NULL DEFAULT 0,
+		`CommentMessage` TEXT NULL
 	) ENGINE=InnoDB;
 
 ### company_categories
