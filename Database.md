@@ -14,7 +14,7 @@ Connects physical tablets with a user.
 
 	CREATE TABLE IF NOT EXISTS `tablets` (
 	  `id` INT(11) NOT NULL AUTO_INCREMENT,
-	  `SerialCode` VARCHAR(80) NOT NULL,
+	  `SerialCode` VARCHAR(80) NOT NULL UNIQUE,
 	  `StoreID` INT(11) NULL,
 	  `Status` VARCHAR(50) NOT NULL DEFAULT '',
 	  `OnlineSince` INT(11) NULL,
@@ -45,6 +45,25 @@ Connects physical tablets with a user.
 		FOREIGN KEY (`TabletID`) REFERENCES tablets(`id`)
 			ON DELETE CASCADE
 			ON UPDATE CASCADE
+	) ENGINE=InnoDB;
+
+### device_request_tokens
+
+	CREATE TABLE `device_request_tokens` (
+		`StoreID` INT(11) NOT NULL,
+		`RequestToken` VARCHAR(128) PRIMARY KEY,
+		`ExpiryDate` INT(11) NOT NULL,
+		FOREIGN KEY (`storeID`) REFERENCES stores(`id`)
+			ON UPDATE CASCADE
+			ON DELETE CASCADE
+	) ENGINE=InnoDB;
+
+### device_authorization
+
+	CREATE TABLE `device_authorization` (
+		`AccessToken` VARCHAR(128) PRIMARY KEY,
+		`DeviceUUID` VARCHAR(128) NOT NULL,
+		`ExpiryDate` INT(11) NOT NULL
 	) ENGINE=InnoDB;
 
 ### dashboard_settings
