@@ -1,3 +1,5 @@
+## NOTE: This is being phased out in favour of the Permissions class which will eventually make use of a Permissions table.
+
 Account permissions are stored in a TINYINT column in the [`accounts`](https://github.com/RobbieGoldfarb/brv/wiki/Database#accounts) table.
 
 ### Decimal - Rule
