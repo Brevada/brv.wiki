@@ -1,4 +1,4 @@
-PHP MySQLi is used to connect to a MySQL database. The connection occurs in [framework/classes/Database.php](https://github.com/RobbieGoldfarb/brv/blob/master/framework/classes/Database.php).
+PHP PDO is used to connect to a MySQL database. The connection occurs in [app/core/libs/database/Database.php](https://github.com/Brevada/brv/blob/master/app/core/libs/database/Database.php).
 
 # Table Specifications
 * ENGINE = InnoDB
